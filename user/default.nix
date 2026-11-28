@@ -28,6 +28,7 @@
       ./ghostty.nix
       ./git.nix
       ./gtk.nix
+      ./gtt.nix
       ./hyprland.nix
       ./keepassxc.nix
       ./meta.nix
