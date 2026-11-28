@@ -1,4 +1,15 @@
 _final: prev: {
+  # ollama 0.40.18 (cuda) fails to build: ggml-cuda.cu includes <nvml.h>, which nixpkgs did not provide.
+  # Fixed in nixpkgs master by 5f51998ff (not yet in nixos-unstable).
+  # Version-gated so it retires itself on the next ollama bump.
+  ollama-cuda =
+    if prev.ollama-cuda.version == "0.40.18" then
+      prev.ollama-cuda.overrideAttrs (old: {
+        buildInputs = (old.buildInputs or [ ]) ++ [ prev.cudaPackages.cuda_nvml_dev ];
+      })
+    else
+      prev.ollama-cuda;
+
   # opencode 2.2.5's node_modules hash is wrong in nixos-unstable
   # (NixOS/nixpkgs#582673); the value is the one nixpkgs#582675 sets.
   # Version-gated so it retires itself once unstable moves past 2.2.5.
