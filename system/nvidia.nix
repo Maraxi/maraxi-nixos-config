@@ -37,4 +37,7 @@
   # Both monitors are on the nvidia card, the Raphael iGPU has no display attached.
   # Keep it out of the suspend/resume path while debugging the wake-up hang with black displays.
   boot.blacklistedKernelModules = [ "amdgpu" ];
+
+  # Allow all SysRq commands (e.g. Alt+Druck+W to dump blocked tasks after a hung resume).
+  boot.kernel.sysctl."kernel.sysrq" = 1;
 }
