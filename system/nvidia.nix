@@ -15,16 +15,16 @@
     # of just the bare essentials.
     powerManagement.enable = true;
 
-    # Fine-grained power management. Turns off GPU when not in use.
-    # Experimental and only works on modern Nvidia GPUs (Turing or newer).
-    # powerManagement.finegrained = false;
-
     # Use the NVidia open source kernel module (not to be confused with the
     # independent third-party "nouveau" open source driver).
     # Support is limited to the Turing and later architectures. Full list of
     # supported GPUs is at:
     # https://github.com/NVIDIA/open-gpu-kernel-modules#compatible-gpus
     open = true;
+
+    # Save the VRAM on suspend to RAM instead of a file in /tmp on the encrypted SSD.
+    # Do not use this for hibernation, the contents would be lost when the machine powers off.
+    moduleParams.nvidia.NVreg_TemporaryFilePath = "/dev/shm";
 
     # Enable the Nvidia settings menu,
     # accessible via `nvidia-settings`.
