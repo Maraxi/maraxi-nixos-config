@@ -33,4 +33,8 @@
     # Optionally, you may need to select the appropriate driver version for your specific GPU.
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
+
+  # Both monitors are on the nvidia card, the Raphael iGPU has no display attached.
+  # Keep it out of the suspend/resume path while debugging the wake-up hang with black displays.
+  boot.blacklistedKernelModules = [ "amdgpu" ];
 }
