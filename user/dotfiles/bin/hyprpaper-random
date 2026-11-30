@@ -3,7 +3,7 @@
 set -euo pipefail
 shopt -s nullglob # ensure something like "*.jpeg" does not stay unresolved and is added into the array
 
-WALLPAPER_DIR="$HOME/Pictures/e6/"
+WALLPAPER_DIR="$HOME/Pictures/wallpaper/"
 STATE_FILE="$XDG_STATE_HOME/hyprpaper-random"
 
 # Create state file if missing
