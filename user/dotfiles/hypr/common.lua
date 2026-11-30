@@ -319,7 +319,9 @@ function M.setup(opts)
     if opts.wallpaper_binds then opts.wallpaper_binds() end
     hl.bind('R', hl.dsp.exec_cmd 'hyprpaper-random')
     hl.bind('plus', hl.dsp.exec_cmd 'hyprpaper-random p')
+    hl.bind('KP_Add', hl.dsp.exec_cmd 'hyprpaper-random p')
     hl.bind('minus', hl.dsp.exec_cmd 'hyprpaper-random m')
+    hl.bind('KP_Subtract', hl.dsp.exec_cmd 'hyprpaper-random m')
 
     hl.bind('escape', hl.dsp.submap 'reset')
   end)
