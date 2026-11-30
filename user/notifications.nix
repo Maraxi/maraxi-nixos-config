@@ -35,7 +35,7 @@
         frame_color = "#aaaaaa";
         gap_size = 0;
 
-        idle_threshold = 120;
+        idle_threshold = 30;
 
         font = "Monospace 9";
         line_height = 0;
