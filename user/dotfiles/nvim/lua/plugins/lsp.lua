@@ -104,6 +104,9 @@ do
     'bashls',
     -- graphql
     'graphql',
+    -- golang
+    'gopls',
+    'golangci_lint_ls',
   }
   -- Enabling the LSP servers here
   -- Configuring the servers via the files in after/lsp/
