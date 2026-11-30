@@ -15,6 +15,11 @@
     # of just the bare essentials.
     powerManagement.enable = true;
 
+    # Use the nvidia-suspend/nvidia-resume systemd services (nvidia-sleep.sh) instead of the kernel suspend notifier.
+    # They switch to another VT around the sleep, so Hyprland releases the GPU while it resumes.
+    # With the notifier, a monitor hotplug event during resume hung the GSP firmware and left both displays black.
+    powerManagement.kernelSuspendNotifier = false;
+
     # Use the NVidia open source kernel module (not to be confused with the
     # independent third-party "nouveau" open source driver).
     # Support is limited to the Turing and later architectures. Full list of
