@@ -3,12 +3,12 @@
 # If a project has its own own pyproject.toml with ruff settings then
 # the ruff LSP in nvim still merges in the options from this file.
 
-preview = true
+# preview = true
 
 [format]
 docstring-code-format = true
 
 [lint]
 extend-select = [
-  "line-too-long",
+  "E501",          # line-too-long
 ]

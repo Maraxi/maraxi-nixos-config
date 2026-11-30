@@ -1,5 +1,7 @@
 extend = "ruff-extend.toml"
 
+preview = true
+
 line-length = 120
 fix = true
 
