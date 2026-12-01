@@ -65,6 +65,20 @@
     config = {
       global.strict_env = true;
     };
+    # nix-direnv 3.2.0 touches the watched `flake-profile-*.rc` file on every load.
+    # That makes every other direnv instance reload, which touches it again.
+    # Only touch the gcroot symlinks instead.
+    # Remove once a release newer than 3.2.0 is packaged.
+    stdlib = ''
+      _nix_refresh_gcroots() {
+        local layout_dir f
+        layout_dir=$(direnv_layout_dir)
+        for f in "$layout_dir"/flake-profile-* "$layout_dir"/flake-inputs/* "$layout_dir"/nix-profile-*; do
+          [[ -L $f ]] && touch -h "$f"
+        done
+        return 0
+      }
+    '';
   };
 
   programs.lesspipe.enable = true;
