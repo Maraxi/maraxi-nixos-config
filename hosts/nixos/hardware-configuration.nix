@@ -4,7 +4,6 @@
 {
   config,
   lib,
-  pkgs,
   modulesPath,
   ...
 }:
@@ -25,8 +24,11 @@
         "sd_mod"
       ];
       kernelModules = [ ];
-      luks.devices."luks-0ab0e28a-8209-4391-9a4f-dc1240c8bea4".device =
-        "/dev/disk/by-uuid/0ab0e28a-8209-4391-9a4f-dc1240c8bea4";
+      luks.devices."luks-0ab0e28a-8209-4391-9a4f-dc1240c8bea4" = {
+        device = "/dev/disk/by-uuid/0ab0e28a-8209-4391-9a4f-dc1240c8bea4";
+        # Wait indefinitely for the passphrase instead of dropping into emergency mode after 90 s.
+        crypttabExtraOpts = [ "x-systemd.device-timeout=0" ];
+      };
     };
   };
 
@@ -34,7 +36,10 @@
     "/" = {
       device = "/dev/disk/by-uuid/1f668d89-2f36-4347-9a72-1c6cfd2fd9e9";
       fsType = "ext4";
-      options = [ "lazytime" ];
+      options = [
+        "lazytime"
+        "x-systemd.device-timeout=0" # see the LUKS device above
+      ];
     };
 
     "/boot" = {
