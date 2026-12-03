@@ -137,6 +137,8 @@ do
   )
 end
 
+require 'config.git'
+
 require 'plugins.diagnostics'
 require 'plugins.autocmds'
 require 'plugins.pack'
