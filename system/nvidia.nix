@@ -15,11 +15,6 @@
     # of just the bare essentials.
     powerManagement.enable = true;
 
-    # Use the nvidia-suspend/nvidia-resume systemd services (nvidia-sleep.sh) instead of the kernel suspend notifier.
-    # They switch to another VT around the sleep, so Hyprland releases the GPU while it resumes.
-    # With the notifier, a monitor hotplug event during resume hung the GSP firmware and left both displays black.
-    powerManagement.kernelSuspendNotifier = false;
-
     # Use the NVidia open source kernel module (not to be confused with the
     # independent third-party "nouveau" open source driver).
     # Support is limited to the Turing and later architectures. Full list of
@@ -36,7 +31,25 @@
     nvidiaSettings = true;
 
     # Optionally, you may need to select the appropriate driver version for your specific GPU.
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    package =
+      let
+        nvidiaPackages = config.boot.kernelPackages.nvidiaPackages;
+      in
+      # 620.73.04 hangs on about every third resume from S3: "Lost display notification", then both monitors stay black
+      # (GSP RPC spin in nv_drm_handle_hotplug_event, see NVIDIA/open-gpu-kernel-modules#1392 and #1380).
+      # 595.112.07 (the previous nixpkgs default) did not show it.
+      # Version-gated: once nixpkgs moves on from 620.73.04, the new default is used again.
+      if nvidiaPackages.stable.version == "620.73.04" then
+        nvidiaPackages.mkDriver {
+          version = "595.112.07";
+          sha256_64bit = "sha256-Gjjs1Tii2mIypzMBhAY69Z6fyUbJCMylVb0HkJhIufA=";
+          sha256_aarch64 = "sha256-7qQuOKX9xS/wpKa+bEOqsS2euJjJu182vl+6UU6bxR0=";
+          openSha256 = "sha256-nQnXGCcvo4i7eGaVft3Xc9dRUPPH0v9Zi87cfI4i/Ys=";
+          settingsSha256 = "sha256-2bWSou/9J3EojhSRXBol/+yGGu2XZ6EuCptb5qXHM14=";
+          persistencedSha256 = "sha256-cGMEUXN7WPu822zZDLTSu6Owj8VXG4PNmhe9oKqMMKI=";
+        }
+      else
+        nvidiaPackages.stable;
   };
 
   # Both monitors are on the nvidia card, the Raphael iGPU has no display attached.
