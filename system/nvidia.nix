@@ -1,4 +1,4 @@
-{ config, ... }: {
+{ config, lib, ... }: {
   # Enable OpenGL
   hardware.graphics.enable = true;
 
@@ -35,11 +35,11 @@
       let
         nvidiaPackages = config.boot.kernelPackages.nvidiaPackages;
       in
-      # 620.73.04 hangs on about every third resume from S3: "Lost display notification", then both monitors stay black
-      # (GSP RPC spin in nv_drm_handle_hotplug_event, see NVIDIA/open-gpu-kernel-modules#1392 and #1380).
-      # 595.112.07 (the previous nixpkgs default) did not show it.
-      # Version-gated: once nixpkgs moves on from 620.73.04, the new default is used again.
-      if nvidiaPackages.stable.version == "620.73.04" then
+      # 620.73.04 and 620.85.02 hang on about every third resume from S3: "Lost display notification", then both monitors
+      # stay black (spin in the GSP RPC or in dpPreModeset, see NVIDIA/open-gpu-kernel-modules#1392, #1380 and #1405).
+      # 595.112.07 (the nixpkgs default until 2026-11-28) did not show it.
+      # Version-gated: once nixpkgs moves past 620.85.02, the new default is used again.
+      if lib.versionAtLeast "620.85.02" nvidiaPackages.stable.version then
         nvidiaPackages.mkDriver {
           version = "595.112.07";
           sha256_64bit = "sha256-Gjjs1Tii2mIypzMBhAY69Z6fyUbJCMylVb0HkJhIufA=";
