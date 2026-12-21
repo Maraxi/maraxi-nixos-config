@@ -12,6 +12,8 @@ if len(sys.argv) != ARG_COUNT:
 
 replacements = {
     "&lt;": "<",
+    "&LT;": "<",
+    "&LT": "<",
     "&gt;": ">",
     "<<": "<",
     ">>": ">",
@@ -20,7 +22,13 @@ replacements = {
     "&quot;": '"',
     "&#39;": "'",
     "&#96;": "`",
+    "#*/ ": "#*/\n",
+    "<br><br>": "\n",
+    "<br> <br>": "\n",
+    "<br>": "\n",
     "</tw-passagedata><tw-passagedata": "</tw-passagedata>\n\n\n<tw-passagedata",
+    "<div": "\n<div",
+    "</div>": "</div>\n",
 }
 
 
