@@ -15,7 +15,7 @@
     settings = {
       # See dunst(5) for all configuration options
       global = {
-        monitor = if setup.isNixOS then "DP-5" else "eDP-1";
+        monitor = if setup.isNixOS then "0" else "eDP-1";
         follow = "none";
         indicate_hidden = true;
 
