@@ -39,13 +39,12 @@ REMOTE=$(git rev-parse "@{u}")
 LAST_BUILD=$(git rev-parse -q --verify refs/tags/last-build || true)
 
 # Rebuild
+action=${1:-switch}
 if [[ $(uname -v) == *NixOS* ]]; then
   if [[ $CURRENT != "$LAST_BUILD" ]]; then
-    action=${1:-switch}
-
     prev_system=$(readlink -f /run/current-system)
 
-    sudo nixos-rebuild "$action" --flake "${NH_FLAKE:-.}"
+    nh os "$action"
     echo
 
     # `test` activates a new system without creating a generation, so compare store paths instead
@@ -72,7 +71,7 @@ else
 
   prev_generation=$(get_generation)
   # Always switch here, the activation checks that the nvidia userspace driver matches the kernel module
-  home-manager "${1:-switch}"
+  nh home "$action"
 
   current_generation=$(get_generation)
   if [[ $prev_generation != "$current_generation" ]]; then
